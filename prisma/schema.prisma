@@ -11,3 +11,22 @@ model Table {
   id     Int @id @default(autoincrement())
   number Int @unique
 }
+
+model Category {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  sortOrder Int
+  menuItems MenuItem[]
+}
+
+model MenuItem {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  /// In baht.
+  price       Decimal  @db.Decimal(10, 2)
+  imageUrl    String?
+  available   Boolean  @default(true)
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  categoryId  Int
+}
