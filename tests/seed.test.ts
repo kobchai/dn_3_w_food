@@ -1,12 +1,9 @@
 import { beforeEach, expect, test } from "vitest";
 import { prisma } from "@/lib/prisma";
 import { seed } from "../prisma/seed-data";
+import { cleanDatabase } from "./clean-database";
 
-beforeEach(async () => {
-  await prisma.menuItem.deleteMany();
-  await prisma.category.deleteMany();
-  await prisma.table.deleteMany();
-});
+beforeEach(cleanDatabase);
 
 function readTables() {
   return prisma.table.findMany({ orderBy: { number: "asc" } });

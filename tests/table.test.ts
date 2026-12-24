@@ -1,9 +1,8 @@
 import { beforeEach, expect, test } from "vitest";
 import { prisma } from "@/lib/prisma";
+import { cleanDatabase } from "./clean-database";
 
-beforeEach(async () => {
-  await prisma.table.deleteMany();
-});
+beforeEach(cleanDatabase);
 
 test("two Tables cannot share a number", async () => {
   await prisma.table.create({ data: { number: 7 } });

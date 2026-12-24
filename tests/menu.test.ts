@@ -1,10 +1,8 @@
 import { beforeEach, expect, test } from "vitest";
 import { prisma } from "@/lib/prisma";
+import { cleanDatabase } from "./clean-database";
 
-beforeEach(async () => {
-  await prisma.menuItem.deleteMany();
-  await prisma.category.deleteMany();
-});
+beforeEach(cleanDatabase);
 
 function createMenuItem({ price }: { price: string }) {
   return prisma.menuItem.create({
